@@ -87,10 +87,41 @@ python llm_upscale.py -i <input_image> [options]
 * `-i`, `--input`: (Required) Path to the input image file.
 * `-o`, `--output`: (Optional) Path to save the reconstructed image. Defaults to `<input_name>_reconstructed.<ext>`.
 * `-k`, `--key`: (Optional) Google API Key. Can also be passed here directly.
+* `-p`, `--prompt-file`: (Optional) Path to a `.txt` file containing the reconstruction prompt. If provided, Gemini analysis is skipped.
+* `--model`: (Optional) Gemini model to use for description (Default: `gemini-3.5-flash`).
+* `--engine`: (Optional) Image generation engine. Options: `imagen` (Google Imagen 4), `flux` (Pollinations.ai), or `auto` (Default: tries Imagen first, falls back to Flux).
 
 ### Example
 
 ```bash
 python llm_upscale.py -i input.png
+```
+
+---
+
+# Background Removal CLI
+
+Command-line tool to remove the background of images, rendering them transparent. This tool supports saving in PNG and WebP formats. If the input image format does not support transparency (such as JPEG), the script automatically converts it.
+
+## Usage
+
+```bash
+python remove_bg.py -i <input_image> [options]
+```
+
+### Options
+
+* `-i`, `--input`: (Required) Path to the input image file.
+* `-o`, `--output`: (Optional) Path to save the transparent image. Defaults to `output/<input_name>_nobg.<ext>`.
+* `-f`, `--format`: (Optional) Force the output format. Options: `png` or `webp`.
+
+### Example
+
+```bash
+# Basic background removal (outputs to output/photo_nobg.png)
+python remove_bg.py -i input/photo.jpg
+
+# Force output format to WebP
+python remove_bg.py -i input/photo.jpg -f webp
 ```
 
